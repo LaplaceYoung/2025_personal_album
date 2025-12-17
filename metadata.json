@@ -1,0 +1,5 @@
+{
+  "name": "2025 Album Chart Generator",
+  "description": "A high-end, minimalist tool to create and export personalized 2025 album charts in a 4x5 grid layout with i18n support and iTunes integration.",
+  "requestFramePermissions": []
+}
