@@ -37,10 +37,10 @@ const App: React.FC = () => {
   const handleExport = async () => {
     if (!chartRef.current) return;
     setIsExporting(true);
-    
+
     try {
       await new Promise(r => setTimeout(r, 200));
-      
+
       const canvas = await html2canvas(chartRef.current, {
         scale: 4,
         useCORS: true,
@@ -48,7 +48,7 @@ const App: React.FC = () => {
         logging: false,
         allowTaint: true,
       });
-      
+
       const link = document.createElement('a');
       link.download = `my-2025-album-chart-${new Date().getTime()}.png`;
       link.href = canvas.toDataURL('image/png');
@@ -72,14 +72,14 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-[#f8f8f8] text-[#111] pb-32 pt-10 px-4 flex flex-col items-center">
       <div className="w-full max-w-5xl mb-12 flex justify-between items-center">
         <div className="flex gap-3">
-          <button 
+          <button
             onClick={toggleLanguage}
             className="flex items-center gap-2 px-5 py-2.5 bg-white rounded-full shadow-sm hover:shadow-md transition-all text-sm font-bold border border-gray-100"
           >
             <Languages size={16} />
             {language === 'zh' ? 'ENGLISH' : '简体中文'}
           </button>
-          <button 
+          <button
             onClick={resetAll}
             className="flex items-center gap-2 px-5 py-2.5 bg-white rounded-full shadow-sm hover:shadow-md transition-all text-sm font-bold border border-gray-100 text-red-500"
           >
@@ -87,39 +87,39 @@ const App: React.FC = () => {
             {language === 'zh' ? '重置' : 'RESET'}
           </button>
         </div>
-        
+
         <div className="hidden sm:flex gap-6 items-center">
-           <div className="flex items-center gap-2 text-gray-400 font-bold text-xs tracking-widest uppercase">
-              <Music2 size={14} />
-              2025 Edition
-           </div>
-           <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-black transition-colors">
-              <Github size={20} />
-           </a>
+          <div className="flex items-center gap-2 text-gray-400 font-bold text-xs tracking-widest uppercase">
+            <Music2 size={14} />
+            2025 Edition
+          </div>
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-black transition-colors">
+            <Github size={20} />
+          </a>
         </div>
       </div>
 
-      <div 
+      <div
         ref={chartRef}
-        className="chart-grid-container w-full max-w-5xl p-12 bg-white shadow-2xl border border-gray-100"
+        className="chart-grid-container w-full max-w-5xl p-4 sm:p-12 bg-white shadow-2xl border border-gray-100 shrink-0"
       >
-        <header className="mb-14 text-center">
-          <div className="inline-block border-2 border-black px-4 py-1 mb-6 text-[10px] font-black tracking-[0.4em] uppercase">
+        <header className="mb-8 sm:mb-14 text-center">
+          <div className="inline-block border-2 border-black px-4 py-1 mb-4 sm:mb-6 text-[8px] sm:text-[10px] font-black tracking-[0.4em] uppercase">
             Music Collection
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black uppercase tracking-tighter italic leading-none mb-4">
+          <h1 className="text-2xl sm:text-6xl font-black uppercase tracking-tighter italic leading-none mb-3 sm:mb-4">
             {language === 'zh' ? '2025年度个人专辑榜单' : 'Personal 2025 Album Chart'}
           </h1>
-          <div className="h-2 w-48 bg-black mx-auto mb-6"></div>
-          <p className="text-gray-400 text-xs sm:text-sm font-bold tracking-[0.3em] uppercase italic opacity-60">
+          <div className="h-1 sm:h-2 w-32 sm:w-48 bg-black mx-auto mb-4 sm:mb-6"></div>
+          <p className="text-gray-400 text-[8px] sm:text-sm font-bold tracking-[0.2em] sm:tracking-[0.3em] uppercase italic opacity-60">
             {language === 'zh' ? '—— 我的年度音乐审美大盘点 ——' : '— AN ANNUAL REVIEW OF MY MUSICAL AESTHETICS —'}
           </p>
         </header>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-px bg-black border-[1.5px] border-black overflow-hidden shadow-2xl">
+        <div className="grid grid-cols-5 gap-px bg-black border-[1.5px] border-black overflow-hidden shadow-2xl">
           {CATEGORIES.map((cat) => (
             <div key={cat.id} className="aspect-[4/5]">
-              <GridItem 
+              <GridItem
                 label={cat.label[language]}
                 albums={chartData[cat.id] || []}
                 onClick={() => setActiveCategory(cat.id)}
@@ -149,15 +149,15 @@ const App: React.FC = () => {
         >
           {isExporting ? <RefreshCw size={22} className="animate-spin" /> : <Download size={22} />}
           <span className="font-black text-lg tracking-tight uppercase">
-            {isExporting 
-              ? (language === 'zh' ? '正在生成...' : 'Generating...') 
+            {isExporting
+              ? (language === 'zh' ? '正在生成...' : 'Generating...')
               : (language === 'zh' ? '生成并保存榜单' : 'Generate & Save Chart')
             }
           </span>
         </button>
       </div>
 
-      <SearchModal 
+      <SearchModal
         isOpen={activeCategory !== null}
         onClose={() => setActiveCategory(null)}
         onConfirm={updateCategory}
